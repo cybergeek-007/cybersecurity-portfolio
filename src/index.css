@@ -19,7 +19,7 @@ html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-snap-type: y proximity;
+  scroll-padding-top: 4rem;
 }
 
 body {
@@ -34,27 +34,24 @@ body {
   color: var(--white);
 }
 
-/* ─── Full-viewport sections ─────────────────────────────────────────────── */
+/* ─── Section containers ─────────────────────────────────────────────────── */
 .section-full {
-  min-height: 100vh;
-  min-height: 100dvh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  scroll-snap-align: start;
   position: relative;
-  padding: 6rem 1.5rem 4rem;
+  padding: 5rem 1.5rem;
 }
 
 @media (min-width: 768px) {
   .section-full {
-    padding: 6rem 3rem 4rem;
+    padding: 6rem 3rem;
   }
 }
 
 @media (min-width: 1024px) {
   .section-full {
-    padding: 6rem 5rem 4rem;
+    padding: 7rem 5rem;
   }
 }
 
@@ -224,12 +221,9 @@ body {
 ::-webkit-scrollbar-thumb { background: var(--gray-800); }
 ::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
-/* ─── Responsive fixes ───────────────────────────────────────────────────── */
+/* ─── Responsive ─────────────────────────────────────────────────────────── */
 @media (max-width: 640px) {
   .section-full {
-    padding-top: 5rem;
-    padding-bottom: 3rem;
-    min-height: auto;
-    min-height: 100dvh;
+    padding: 4rem 1.25rem;
   }
 }

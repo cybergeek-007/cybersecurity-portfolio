@@ -219,14 +219,24 @@ export default function App() {
         <AnimatePresence>
           {menuOpen && (
             <motion.div initial={{ height: 0 }} animate={{ height: 'auto' }} exit={{ height: 0 }}
+              transition={{ duration: 0.2 }}
               className="md:hidden overflow-hidden border-t border-zinc-800/40">
               <div className="px-6 py-4 flex flex-col gap-4">
                 {NAV.map(l => (
-                  <a key={l.href} href={l.href} onClick={() => setMenuOpen(false)}
-                    className="text-sm text-zinc-400 hover:text-white">{l.label}</a>
+                  <a key={l.href} href={l.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setMenuOpen(false);
+                      const id = l.href.slice(1);
+                      requestAnimationFrame(() => {
+                        document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        history.replaceState(null, '', l.href);
+                      });
+                    }}
+                    className="text-sm text-zinc-400 hover:text-white py-2">{l.label}</a>
                 ))}
                 <button onClick={() => { setResumeOpen(true); setMenuOpen(false); }}
-                  className="text-sm text-left text-zinc-400 hover:text-white">Resume</button>
+                  className="text-sm text-left text-zinc-400 hover:text-white py-2">Resume</button>
               </div>
             </motion.div>
           )}
@@ -236,7 +246,7 @@ export default function App() {
       <main>
         {/* ─── HERO — full viewport ───────────────────────────────────────── */}
         <motion.section ref={heroRef} id="hero" style={{ y: heroY, opacity: heroOp }}
-          className="section-full relative">
+          className="section-full relative min-h-screen">
           <div className="section-inner">
             <motion.div
               initial={{ opacity: 0, y: 40 }}
