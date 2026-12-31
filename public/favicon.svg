@@ -1,4 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#0a0a0a"/>
-  <text x="32" y="40" text-anchor="middle" font-family="monospace" font-weight="bold" font-size="20" fill="#00ff41">&lt;RG/&gt;</text>
+  <rect width="64" height="64" fill="#000000"/>
+  <text x="8" y="48"
+        font-family="'Space Grotesk', 'Inter', system-ui, sans-serif"
+        font-weight="800"
+        font-size="44"
+        letter-spacing="-2"
+        fill="#ffffff">RG</text>
+  <circle cx="54" cy="46" r="5" fill="#dc2626"/>
 </svg>
