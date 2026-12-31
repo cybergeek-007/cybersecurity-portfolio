@@ -44,3 +44,6 @@ Thumbs.db
 
 # TypeScript
 *.tsbuildinfo
+.claude/
+/dist
+/cybersecurity-portfolio/
